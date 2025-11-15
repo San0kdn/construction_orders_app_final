@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% block title %}Панель — Облік будівельних замовлень{% endblock %}
+{% block content %}
+<h1>Панель</h1>
+<div class="grid">
+    <div class="card">
+        <div class="kpi-label">Кількість замовлень</div>
+        <div class="kpi-value">{{ total_orders }}</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Загальна сума</div>
+        <div class="kpi-value">{{ "%.2f"|format(total_amount) }} ₴</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">За статусом</div>
+        <ul class="list">
+            {% for s, cnt, sum_ in by_status %}
+                <li><strong>{{ s }}</strong> — {{ cnt }} ({{ "%.2f"|format(sum_) }} ₴)</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<h2>Останні 10 замовлень</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Код</th>
+        <th>Назва</th>
+        <th>Статус</th>
+        <th>Сума</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for o in latest %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.code }}</td>
+            <td>{{ o.title }}</td>
+            <td>{{ o.status }}</td>
+            <td>{{ "%.2f"|format(o.amount) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

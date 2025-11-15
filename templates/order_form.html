@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>{{ order and 'Редагувати замовлення' or 'Нове замовлення' }}</h1>
+<form method="post" class="form">
+    <div class="grid2">
+        <label>Код
+            <input type="text" name="code" value="{{ order.code if order else '' }}" required>
+        </label>
+        <label>Назва
+            <input type="text" name="title" value="{{ order.title if order else '' }}" required>
+        </label>
+        <label>Статус
+            <select name="status">
+                {% set st = order.status if order else 'Прийнято' %}
+                {% for s in ['Прийнято','В роботі','Завершено','Скасовано'] %}
+                    <option value="{{ s }}" {{ 'selected' if st == s else '' }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Сума (₴)
+            <input type="number" step="0.01" name="amount" value="{{ order.amount if order else '' }}">
+        </label>
+        <label>Дата прийняття
+            <input type="date" name="date_received"
+                   value="{{ order.date_received if order and order.date_received else '' }}">
+        </label>
+        <label>Дедлайн
+            <input type="date" name="deadline"
+                   value="{{ order.deadline if order and order.deadline else '' }}">
+        </label>
+        <label>Підрядник
+            <select name="contractor_id">
+                <option value="">—</option>
+                {% for c in contractors %}
+                    <option value="{{ c.id }}"
+                        {{ 'selected' if order and order.contractor_id == c.id else '' }}>
+                        {{ c.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Проєкт
+            <select name="project_id">
+                <option value="">—</option>
+                {% for p in projects %}
+                    <option value="{{ p.id }}"
+                        {{ 'selected' if order and order.project_id == p.id else '' }}>
+                        {{ p.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <label>Опис
+        <textarea name="description" rows="4">{{ order.description if order else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+        <button type="submit">Зберегти</button>
+        <a class="btn" href="{{ url_for('orders_list') }}">Скасувати</a>
+    </div>
+</form>
+{% endblock %}

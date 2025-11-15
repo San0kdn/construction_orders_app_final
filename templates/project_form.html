@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>{{ project and 'Редагувати проєкт' or 'Новий проєкт' }}</h1>
+<form method="post" class="form">
+    <label>Назва
+        <input type="text" name="name" value="{{ project.name if project else '' }}" required>
+    </label>
+    <label>Адреса
+        <input type="text" name="address" value="{{ project.address if project else '' }}">
+    </label>
+    <label>Опис
+        <textarea name="description">{{ project.description if project else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+        <button type="submit">Зберегти</button>
+        <a class="btn" href="{{ url_for('projects_list') }}">Скасувати</a>
+    </div>
+</form>
+{% endblock %}

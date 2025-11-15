@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Звіти</h1>
+
+<h2>Сума за статусами</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Статус</th>
+        <th>Сума (₴)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for s, sum_ in by_status %}
+        <tr>
+            <td>{{ s }}</td>
+            <td>{{ "%.2f"|format(sum_) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Щомісячні надходження за {{ year }}</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Місяць</th>
+        <th>Сума (₴)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for m, sum_ in monthly.items() %}
+        <tr>
+            <td>{{ m }}</td>
+            <td>{{ "%.2f"|format(sum_) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

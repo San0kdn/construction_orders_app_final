@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>{{ contractor and 'Редагувати підрядника' or 'Новий підрядник' }}</h1>
+<form method="post" class="form">
+    <label>Назва
+        <input type="text" name="name" value="{{ contractor.name if contractor else '' }}" required>
+    </label>
+    <label>Телефон
+        <input type="text" name="phone" value="{{ contractor.phone if contractor else '' }}">
+    </label>
+    <label>Email
+        <input type="email" name="email" value="{{ contractor.email if contractor else '' }}">
+    </label>
+    <label>Примітки
+        <textarea name="notes">{{ contractor.notes if contractor else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+        <button type="submit">Зберегти</button>
+        <a class="btn" href="{{ url_for('contractors_list') }}">Скасувати</a>
+    </div>
+</form>
+{% endblock %}

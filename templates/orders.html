@@ -1,0 +1,71 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Замовлення</h1>
+<form class="toolbar" method="get">
+    <input type="text" name="q" placeholder="Код / назва / опис..." value="{{ q }}">
+    <select name="status">
+        <option value="">Будь-який статус</option>
+        {% for s in ['Прийнято','В роботі','Завершено','Скасовано'] %}
+            <option value="{{ s }}" {{ 'selected' if status == s else '' }}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <select name="contractor_id">
+        <option value="">Будь-який підрядник</option>
+        {% for c in contractors %}
+            <option value="{{ c.id }}" {{ 'selected' if contractor_id|int == c.id else '' }}>
+                {{ c.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <select name="project_id">
+        <option value="">Будь-який проєкт</option>
+        {% for p in projects %}
+            <option value="{{ p.id }}" {{ 'selected' if project_id|int == p.id else '' }}>
+                {{ p.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Фільтрувати</button>
+    <a class="btn" href="{{ url_for('orders_new') }}">+ Додати</a>
+    <a class="btn" href="{{ url_for('orders_export') }}">Експорт CSV</a>
+</form>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Код</th>
+        <th>Назва</th>
+        <th>Статус</th>
+        <th>Сума</th>
+        <th>Отримано</th>
+        <th>Дедлайн</th>
+        <th>Підрядник</th>
+        <th>Проєкт</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.code }}</td>
+            <td>{{ o.title }}</td>
+            <td>{{ o.status }}</td>
+            <td>{{ "%.2f"|format(o.amount) }}</td>
+            <td>{{ o.date_received or '' }}</td>
+            <td>{{ o.deadline or '' }}</td>
+            <td>{{ o.contractor.name if o.contractor else '' }}</td>
+            <td>{{ o.project.name if o.project else '' }}</td>
+            <td class="actions">
+                <a href="{{ url_for('orders_edit', oid=o.id) }}">Редагувати</a>
+                <form action="{{ url_for('orders_delete', oid=o.id) }}" method="post"
+                      onsubmit="return confirm('Видалити замовлення?')">
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

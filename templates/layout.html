@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Облік будівельних замовлень{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">Панель</a>
+        <a href="{{ url_for('orders_list') }}">Замовлення</a>
+        <a href="{{ url_for('projects_list') }}">Проєкти</a>
+        <a href="{{ url_for('contractors_list') }}">Підрядники</a>
+        <a href="{{ url_for('reports') }}">Звіти</a>
+    </nav>
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash">
+                {% for category, message in messages %}
+                    <div class="flash-item {{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        © 2025 Облік будівельних замовлень
+    </footer>
+</body>
+</html>
